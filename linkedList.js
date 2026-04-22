@@ -29,7 +29,7 @@ export class LinkedList {
         let curr = this.head;
 
         while(curr) {
-            if (curr.key === key) return key;
+            if (curr.key === key) return curr;
             curr = curr.next;
         }
 
@@ -63,7 +63,7 @@ export class LinkedList {
         let curr = this.head;
 
         while(curr) {
-            result.push([curr.key, curr, value]);
+            result.push([curr.key, curr, curr.value]);
             curr = curr.next;
         }
 

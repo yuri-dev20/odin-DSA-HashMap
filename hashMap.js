@@ -33,7 +33,35 @@ class HashMap {
             bucket.append(key, value);
         }
 
-        // TODO: create a resize() function
+        if (this.length() / this.resize() > this.loadFactor) this.resize();
+    }
+
+
+    length() {
+        let total = 0;
+
+        for (let bucket of this.buckets) {
+            total += bucket.entries().length;
+        }
+
+        return total;
+    }
+
+    resize() {
+        const oldBuckets = this.buckets;
+
+        this.capacity *= 2;
+        this.buckets = new Array(this.capacity)
+                       .fill(null)
+                       .map(() => new LinkedList());
+
+        for (let bucket of oldBuckets) {
+
+            for (let [key, value] of bucket.entries()) {
+                this.set(key, value);
+            }
+
+        }
     }
 }
 
