@@ -33,7 +33,25 @@ class HashMap {
             bucket.append(key, value);
         }
 
-        if (this.length() / this.resize() > this.loadFactor) this.resize();
+        if (this.length() / this.capacity > this.loadFactor) {
+            this.resize()
+        };
+    }
+
+    get(key) {
+        const index = this.hash(key);
+        const node = this.buckets[index].find(key);
+
+        return node ? node.value : null;
+    }
+
+    has(key) {
+        return this.get(key) !== null;
+    }
+
+    remove(key) {
+        const index = this.hash(key);
+        return this.buckets[index].remove(key);
     }
 
 
@@ -47,6 +65,48 @@ class HashMap {
         return total;
     }
 
+    clear() {
+        this.buckets = new Array(this.capacity)
+                       .fill(null)
+                       .map(() => new LinkedList());
+    }
+
+    keys() {
+        const result = [];
+
+        for (let bucket of this.buckets) {
+            for (let [key] of bucket.entries()) {
+                result.push(key);
+            }
+        }
+
+        return result;
+    }
+
+    values() {
+        const result = [];
+
+        for (let bucket of this.buckets) {
+            for (let [, value] of bucket.entries()){
+                result.push(value);
+            }
+        }
+
+        return result;
+    }
+
+    entries() {
+        const result = [];
+
+        for (let bucket of this.buckets) {
+            for (let entry of bucket.entries()) {
+                result.push(entry);
+            }
+        }
+
+        return result;
+    }
+
     resize() {
         const oldBuckets = this.buckets;
 
@@ -58,7 +118,8 @@ class HashMap {
         for (let bucket of oldBuckets) {
 
             for (let [key, value] of bucket.entries()) {
-                this.set(key, value);
+                const index = this.hash(key);
+                this.buckets[index].append(key, value);
             }
 
         }
